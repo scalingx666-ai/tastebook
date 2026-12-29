@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "tastebook": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "tastebook.mcp"
+      ],
+      "env": {
+        "PYTHONPATH": ".."
+      }
+    }
+  }
+}
