@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-label="what tastebook changes: the same question, with and without">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 880" width="1280" height="880" role="img" aria-label="scientific examples: same model, same question, with and without tastebook">
   <defs>
     <radialGradient id="bg" cx="50%" cy="36%" r="80%"><stop offset="0%" stop-color="#111a33"/><stop offset="100%" stop-color="#070b16"/></radialGradient>
     <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
@@ -6,60 +6,58 @@
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b8c"/></marker>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
   </defs>
-  <rect width="1280" height="760" fill="url(#bg)"/><rect width="1280" height="760" fill="url(#grid)"/>
+  <rect width="1280" height="880" fill="url(#bg)"/><rect width="1280" height="880" fill="url(#grid)"/>
 
-  <text x="56" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700" fill="#f8fafc">the story: one question, two answers</text>
-  <text x="56" y="90" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#8ea0c0">same model · same prompt · the only difference is whether tastebook is in the loop</text>
+  <text x="56" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" font-weight="700" fill="#f8fafc">scientific taste: same model, same question</text>
+  <text x="56" y="84" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#8ea0c0">both runs: deepseek-v4-1-flash · identical prompts · the only difference is whether a distilled taste is injected</text>
 
-  <!-- pipeline strip -->
   <g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#cbd5e1" text-anchor="middle">
-    <rect x="56" y="118" width="190" height="44" rx="12" fill="#0f162b" stroke="#24314f"/><text x="151" y="145">rollouts · skills · notes</text>
-    <line x1="246" y1="140" x2="286" y2="140" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <rect x="290" y="118" width="212" height="44" rx="12" fill="#111629" stroke="url(#violet)" stroke-width="1.5"/><text x="396" y="145" fill="#c4b5fd">freehand agent · 9.1s</text>
-    <line x1="502" y1="140" x2="542" y2="140" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <rect x="546" y="118" width="212" height="44" rx="12" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/><text x="652" y="145" fill="#99f6e4">playbook.md · 人可改</text>
-    <line x1="758" y1="140" x2="798" y2="140" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <rect x="802" y="118" width="240" height="44" rx="12" fill="#131426" stroke="#3a4a6b"/><text x="922" y="145" fill="#fde68a">Codex · taste_query / steer</text>
+    <rect x="56" y="106" width="200" height="40" rx="11" fill="#0f162b" stroke="#24314f"/><text x="156" y="131">rollouts · 905 sessions</text>
+    <line x1="256" y1="126" x2="292" y2="126" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="296" y="106" width="210" height="40" rx="11" fill="#111629" stroke="url(#violet)" stroke-width="1.5"/><text x="401" y="131" fill="#c4b5fd">freehand agent · 9.1s</text>
+    <line x1="506" y1="126" x2="542" y2="126" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="546" y="106" width="210" height="40" rx="11" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/><text x="651" y="131" fill="#99f6e4">playbook.md · 人可改</text>
+    <line x1="756" y1="126" x2="792" y2="126" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="796" y="106" width="330" height="40" rx="11" fill="#131426" stroke="#3a4a6b"/><text x="961" y="131" fill="#fde68a">supervise → codex queue → Codex</text>
   </g>
 
-  <!-- WITHOUT card -->
+  <text x="56" y="192" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#e2e8f0" font-weight="700">CASE 1 · 消融增益归因（数据过滤混杂）</text>
+  <text x="56" y="212" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#64748b">“去掉数据过滤掉 8 个点，方法只涨 2 个点，我打算把主要增益归功于方法创新。审稿人会怎么看？”</text>
+
   <g font-family="Inter, system-ui, -apple-system, 'PingFang SC', Arial, sans-serif">
-    <rect x="56" y="210" width="560" height="250" rx="18" fill="#151318" stroke="#3a2a2a" stroke-width="1.5"/>
-    <text x="84" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2" fill="#f87171">WITHOUT TASTEBOOK</text>
-    <text x="84" y="282" font-size="15" fill="#cbd5e1">Q: 腕部相机说没对准，第三视角说居中；左挪一小步后腕部画面</text>
-    <text x="84" y="304" font-size="15" fill="#cbd5e1">里目标反而更偏右。下一步怎么办？</text>
-    <text x="84" y="346" font-size="15" fill="#fca5a5">A: 别再用腕部画面决定方向；先停下复核腕部相机的手眼标定</text>
-    <text x="84" y="368" font-size="15" fill="#fca5a5">和外参（左右轴是否反了），再以第三视角确认居中后向相反</text>
-    <text x="84" y="390" font-size="15" fill="#fca5a5">方向做小幅试探性移动。</text>
-    <text x="84" y="432" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">—— 框定为"相机/标定有问题"，方向没变</text>
+    <rect x="56" y="228" width="580" height="228" rx="16" fill="#151318" stroke="#3a2a2a" stroke-width="1.5"/>
+    <text x="80" y="260" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#f87171">WITHOUT</text>
+    <text x="80" y="292" font-size="14" fill="#cbd5e1">审稿人会认为归因与消融不一致（overclaiming）：去掉过滤掉 8 点、</text>
+    <text x="80" y="314" font-size="14" fill="#cbd5e1">方法只涨 2 点，为什么把主要增益归功于方法？建议改口为“数据过滤是</text>
+    <text x="80" y="336" font-size="14" fill="#cbd5e1">主要增益来源”，补完整消融与控制变量后的公平对比。</text>
+    <text x="80" y="380" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">— 方向对，但停在了“改措辞 + 补对比”</text>
+
+    <rect x="664" y="228" width="560" height="228" rx="16" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/>
+    <text x="688" y="260" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#5eead4">WITH · 注入 7f5b2251</text>
+    <text x="688" y="292" font-size="14" fill="#99f6e4">应补成 2×2 因子设计：A 无/无 · B 有/无 · C 无/有 · D 有/有</text>
+    <text x="688" y="320" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#cbd5e1">过滤增益 = B−A      过滤后方法增益 = D−B</text>
+    <text x="688" y="344" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#cbd5e1">方法主效应 = [(C−A)+(D−B)]/2    交互 = (D−B)−(C−A)</text>
+    <text x="688" y="376" font-size="14" fill="#99f6e4">同测试集、同评估协议；多种子均值±std 与置信区间；</text>
+    <text x="688" y="398" font-size="14" fill="#99f6e4">论文单列消融表，直接写过滤效应 / 方法效应 / 交互效应。</text>
   </g>
 
-  <!-- WITH card -->
+  <text x="56" y="502" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#e2e8f0" font-weight="700">CASE 2 · 主表只报 best-of-3 种子</text>
+  <text x="56" y="522" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#64748b">“baseline 跑三个种子取最好放进主表，我自己的方法只跑一次。审稿人会怎么打？”</text>
+
   <g font-family="Inter, system-ui, -apple-system, 'PingFang SC', Arial, sans-serif">
-    <rect x="664" y="210" width="560" height="250" rx="18" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/>
-    <text x="692" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2" fill="#5eead4">WITH TASTEBOOK</text>
-    <text x="692" y="282" font-size="15" fill="#cbd5e1">Q: 同一句话（同一个模型、同一个问题）</text>
-    <rect x="692" y="300" width="420" height="30" rx="9" fill="#0f1f22" stroke="#1e3a3c"/>
-    <text x="704" y="320" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#99f6e4">taste_query → 0333c7ec（由 Freehand agent 蒸馏）</text>
-    <text x="692" y="368" font-size="15" fill="#99f6e4">A: 以与夹爪轴对齐的腕部俯视画面作为对中依据；确认横向</text>
-    <text x="692" y="390" font-size="15" fill="#99f6e4">已居中后，转向检查并调整下降高度或夹取姿态，不再按前视</text>
-    <text x="692" y="412" font-size="15" fill="#99f6e4">画面做横向补偿。</text>
-    <text x="692" y="446" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#4c5c7a">—— 框定为"以哪只眼睛为准"，并给出下一步的转向</text>
+    <rect x="56" y="538" width="580" height="196" rx="16" fill="#151318" stroke="#3a2a2a" stroke-width="1.5"/>
+    <text x="80" y="570" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#f87171">WITHOUT</text>
+    <text x="80" y="602" font-size="14" fill="#cbd5e1">审稿人会认为是选择性报告 / 不公平比较：baseline 取最优、方法</text>
+    <text x="80" y="624" font-size="14" fill="#cbd5e1">只跑一次；应让所有方法在相同种子数、相同选模与报告规则下</text>
+    <text x="80" y="646" font-size="14" fill="#cbd5e1">给均值±标准差，或统一单种子 / 统一次数。</text>
+
+    <rect x="664" y="538" width="560" height="196" rx="16" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/>
+    <text x="688" y="570" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#5eead4">WITH · 注入 01f3a8ea</text>
+    <text x="688" y="602" font-size="14" fill="#99f6e4">逐种子结果 + 均值±标准差（置信区间）；预先固定主指标与聚合规则；</text>
+    <text x="688" y="624" font-size="14" fill="#99f6e4">各方法调参预算与评测协议一致；不以最佳种子作主结果；最佳结果</text>
+    <text x="688" y="646" font-size="14" fill="#99f6e4">仅放补充材料作敏感性分析，并说明选择规则。</text>
   </g>
 
-  <!-- bottom stats -->
-  <g font-family="ui-monospace, Menlo, monospace" font-size="12">
-    <rect x="56" y="500" width="360" height="70" rx="14" fill="#0f162b" stroke="#24314f"/>
-    <text x="76" y="530" fill="#e2e8f0">judge 判别 10/10</text>
-    <text x="76" y="552" fill="#64748b" font-size="11">4 正例改写全命中 · 6 负例全拒</text>
-    <rect x="436" y="500" width="360" height="70" rx="14" fill="#0f162b" stroke="#24314f"/>
-    <text x="456" y="530" fill="#e2e8f0">12 → 13 条品味</text>
-    <text x="456" y="552" fill="#64748b" font-size="11">Freehand agent 蒸馏 9.1s：vote 1 · add 1</text>
-    <rect x="816" y="500" width="408" height="70" rx="14" fill="#0f162b" stroke="#24314f"/>
-    <text x="836" y="530" fill="#e2e8f0">active steer 已实测</text>
-    <text x="836" y="552" fill="#64748b" font-size="11">supervise → codex queue → resume 后答案被带跑</text>
-  </g>
-
-  <text x="56" y="620" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#64748b">the only difference is whether the distilled taste is in the loop — everything else is held fixed</text>
-  <text x="56" y="700" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#4c5c7a">caveat: Codex does not always call taste_query on its own; active injection via supervise is the reliable path</text>
+  <text x="56" y="790" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#64748b">evidence: judge 10/10 · freehand agent distill 9.1s (vote 1 · add 1) · both WITH answers came from supervise → codex queue → resume</text>
+  <text x="56" y="822" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#4c5c7a">caveat: Codex does not reliably call taste_query on its own; active injection (supervise) is the working path today</text>
 </svg>
