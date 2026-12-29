@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="one source of truth: append-only journal folds into a playbook">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="38%" r="78%">
+      <stop offset="0%" stop-color="#111a33"/><stop offset="100%" stop-color="#070b16"/>
+    </radialGradient>
+    <linearGradient id="cyan2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b8c"/>
+    </marker>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1100" height="560" fill="url(#bg2)"/>
+  <rect width="1100" height="560" fill="url(#grid2)"/>
+
+  <text x="56" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#f8fafc">one source of truth</text>
+  <text x="56" y="92" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#8ea0c0">the journal is written once · the playbook is only ever derived</text>
+
+  <!-- journal card -->
+  <rect x="56" y="150" width="440" height="310" rx="18" fill="#0f162b" stroke="#24314f"/>
+  <text x="80" y="182" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#fbbf24" letter-spacing="2">journal.jsonl</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+    <text x="80" y="222" fill="#7dd3fc">{"op":"add","taste":{"when":"…"}}</text>
+    <text x="80" y="258" fill="#fcd34d">{"op":"vote","id":"a1b2","delta":1}</text>
+    <text x="80" y="294" fill="#7dd3fc">{"op":"add","taste":{"when":"…"}}</text>
+    <text x="80" y="330" fill="#f87171">{"op":"retire","id":"c3d4"}</text>
+    <text x="80" y="366" fill="#7dd3fc">{"op":"add","taste":{"when":"…"}}</text>
+  </g>
+  <text x="80" y="430" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">append-only · never rewritten · auditable</text>
+
+  <!-- fold arrow -->
+  <line x1="496" y1="305" x2="640" y2="305" stroke="#5b6b8c" stroke-width="1.6" marker-end="url(#arrow2)"/>
+  <text x="568" y="290" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#94a3b8">fold()</text>
+  <text x="568" y="332" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#4c5c7a">apply(book, e)</text>
+
+  <!-- playbook card -->
+  <rect x="652" y="150" width="392" height="310" rx="18" fill="#0d1a1c" stroke="url(#cyan2)" stroke-width="1.5"/>
+  <text x="676" y="182" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#5eead4" letter-spacing="2">playbook · live()</text>
+
+  <g font-family="Inter, system-ui, -apple-system, Arial, sans-serif">
+    <rect x="676" y="200" width="344" height="58" rx="12" fill="#0f1f22" stroke="#1e3a3c"/>
+    <text x="692" y="222" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#99f6e4">a1b2</text>
+    <text x="744" y="222" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#4ade80">+1</text>
+    <text x="774" y="222" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">alive</text>
+    <text x="692" y="244" font-size="12.5" fill="#cbd5e1">when … holds → prefer …</text>
+
+    <rect x="676" y="270" width="344" height="58" rx="12" fill="#0f1f22" stroke="#1e3a3c"/>
+    <text x="692" y="292" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#99f6e4">b7e0</text>
+    <text x="744" y="292" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94a3b8">0</text>
+    <text x="774" y="292" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">alive</text>
+    <text x="692" y="314" font-size="12.5" fill="#cbd5e1">when … holds → prefer …</text>
+
+    <rect x="676" y="340" width="344" height="58" rx="12" fill="#1a1113" stroke="#3a1e22"/>
+    <text x="692" y="362" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#fca5a5">c3d4</text>
+    <text x="744" y="362" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#f87171">-1</text>
+    <text x="774" y="362" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#7f1d1d">retired</text>
+    <text x="692" y="384" font-size="12.5" fill="#64748b" text-decoration="line-through">when … holds → prefer …</text>
+  </g>
+  <text x="676" y="430" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">derived · never stored separately</text>
+
+  <text x="56" y="516" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#64748b">no current-state file · history is the audit trail · retire is just one more event</text>
+</svg>
