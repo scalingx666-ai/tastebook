@@ -38,6 +38,9 @@ codex mcp add tastebook \
 这条命令写进 `~/.codex/config.toml` 的 `[mcp_servers.tastebook]`——这个 Codex 的全局 MCP 配置是 TOML，
 启动时自动拉起该 server。仓库根目录另带一份标准 `.mcp.json`（`mcpServers` 形状），给读 JSON 的客户端用。
 
+> 两个坑：Codex 拉 MCP 子进程时不一定带 PATH，`command` 要写绝对路径（如 `/usr/bin/python3`）；
+> 非交互 `codex exec` 下工具调用需要自动批准，给 server 加 `default_tools_approval_mode = "approve"`。
+
 之后 Codex 多了三个工具：`taste_query`（此刻该按哪条品味做）、`taste_playbook`（全部条目）、
 `taste_vote`（做了以后见效 / 吃亏，给 +1 / -1）。配合同名 skill 使用（`~/.agents/skills/tastebook/`）。
 
