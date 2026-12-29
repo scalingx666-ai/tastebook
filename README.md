@@ -25,6 +25,36 @@ learn   轨迹 → 事件      离线：模型把经验提炼成条件式偏好
 steer   状态 → 动作      在线：模型判断此刻哪条品味适用，然后注入
 ```
 
+## 接进 Codex：三步
+
+**1 · 注册 MCP server —— 让 Codex 能主动查品味**
+
+```bash
+codex mcp add tastebook \
+  --env PYTHONPATH=/path/to/parent-of-tastebook \
+  -- python3 -m tastebook.mcp
+```
+
+之后 Codex 多了三个工具：`taste_query`（此刻该按哪条品味做）、`taste_playbook`（全部条目）、
+`taste_vote`（做了以后见效 / 吃亏，给 +1 / -1）。配合同名 skill 使用（`~/.agents/skills/tastebook/`）。
+
+**2 · 学 —— 读本机轨迹，蒸馏成品味**
+
+```bash
+python3 -m tastebook learn -n 3      # 读 ~/.codex/sessions 里最近 3 个 rollout
+python3 -m tastebook show            # 看学出来的条目
+```
+
+**3 · 在线掌舵 —— 盯着正在跑的会话，命中就注入**
+
+```bash
+python3 -m tastebook supervise <thread-id> --every 8 --interval 2
+python3 -m tastebook supervise <thread-id> --dry-run   # 只看会注入什么，不真发
+```
+
+`supervise` 轮询该 thread 的 rollout，每新增 `every` 条信号请 judge 判断一次；
+命中就调 `codex queue --thread <id> --message <prefer>` 把一句话投进会话。
+
 ## 四条设计法则
 
 1. **规则是数据，不是代码。** 触发情境（`when`）、偏好（`prefer`）、证据、淘汰全是 `Taste` 与 `Event` 的行；库里没有一条 `if`。
@@ -41,43 +71,39 @@ steer   状态 → 动作      在线：模型判断此刻哪条品味适用，�
 | `Taste` | `when`（触发情境）→ `prefer`（偏好）＋ `why`（证据）＋ `origin`（出处），带 id，不可变 |
 | `Event` | `add` / `vote` / `retire` —— 改变 playbook 的唯一方式 |
 | `Playbook` | journal 的 `fold`；每条带 `score` 与 `alive` |
-| `Journal` | append-only JSONL；`playbook()` = `fold(events())` |
+| `Journal` | append-only JSONL，默认 `~/.tastebook/journal.jsonl`；`playbook()` = `fold(events())` |
 
 ## 三个接缝
 
-| 接缝 | 类型 | Codex 适配 |
+| 接缝 | 类型 | 默认实现 |
 |---|---|---|
-| `model` | `Callable[[str], str]` | `codex.ask` → `codex exec --ephemeral` |
-| `source` | `Iterable[Episode]` | `codex.episodes` → `~/.codex/sessions` 的 rollout |
-| `act` | `Callable[[str], None]` | `codex.inject` → `codex queue --thread <id> --message <text>` |
-
-## 30 秒上手
-
-```bash
-python3 -m tastebook --journal tastes.jsonl show
-python3 -m tastebook --journal tastes.jsonl learn -n 3      # 读最近 3 个 rollout 让 Codex 蒸馏
-python3 -m tastebook --journal tastes.jsonl replay <episode>  # 重放一段轨迹，看会触发哪条品味
-```
-
-纯标准库，零依赖。读 `.zst` 压缩的 rollout 需要 `zstandard`（可选导入，缺了会明确报错）。
+| `model` | `Callable[[str], str]` | `model.chat()` —— 读 `~/.minimax/config.yaml` 里任一个 OpenAI-compatible provider |
+| `source` | `Iterable[Episode]` | `codex.episodes` / `codex.signals` —— 读 `~/.codex/sessions` 的 rollout（含 `.zst`） |
+| `act` | `Callable[[str], None]` | `codex.inject` —— `codex queue --thread <id> --message <text>` |
 
 ## 仓库结构
 
 ```
 tastebook/
-├── core.py        # Signal · Episode · Taste · Event · Playbook · Journal —— 133 行
-├── loops.py       # learn / steer 两个动词＋两个 prompt 模板 —— 110 行
-├── codex.py       # 三个接缝的 Codex 实现 —— 67 行
-├── __main__.py    # CLI: show / learn / replay
+├── core.py        # Signal · Episode · Taste · Event · Playbook · Journal
+├── loops.py       # learn / steer 两个动词＋两个 prompt 模板
+├── model.py       # model 接缝：本地 config 里的 OpenAI-compatible provider
+├── codex.py       # source + act 接缝：读 rollout、queue 注入
+├── mcp.py         # MCP server（stdio）：taste_query / taste_playbook / taste_vote
+├── __main__.py    # CLI: show / learn / replay / supervise
 ├── test_core.py   # 零依赖测试: python3 -m tastebook.test_core
 └── assets/        # 架构图 SVG
 ```
 
+## 依赖
+
+核心零依赖。两个可选适配器：`zstandard`（读 `.zst` 压缩的 rollout）、`pyyaml`（读 provider 配置）。
+
 ## 现状（v0.1）
 
-- 已实现：数据模型、journal 折叠、离线蒸馏、在线判定（`steer`）、Codex 三个接缝、CLI。
+- 已实现并实跑：数据模型、journal 折叠、离线蒸馏（`learn`）、在线判定（`steer` / `decide`）、
+  Codex 三个接缝、MCP server、`supervise` 轮询注入（带 `--dry-run`）。
 - 未实现（故意）：
-  - **在线 tail**：Codex rollout 是 zstd 压缩流，增量尾读要另找实时源；确定后加一个 `source` 即可，核心不动。
   - **淘汰策略**：`retire` 的位置留好了；『何时淘汰』是判断，交给模型或调用方，不写死在库里。
 
 ## License
