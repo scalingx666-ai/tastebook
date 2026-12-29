@@ -66,6 +66,26 @@ python3 -m tastebook show            # 看学出来的条目
 
 Codex 每次收到用户 prompt、送给模型前就跑钩子：把 prompt 交给 judge，命中就把该品味作为 `additionalContext` 注入这一轮。交互式 TUI 里先在 `/hooks` 信任一次；非交互 `codex exec` 配 `--dangerously-bypass-hook-trust`。
 
+**3c · 后台医生（PreToolUse / PostToolUse 钩子）**
+
+同一个 `tastebook.doctor` 挂在两个事件上：
+
+- `PreToolUse`：工具执行前拿 tool_input 对 playbook 判一次；命中就返回 `permissionDecision: "deny"` + 理由，模型必须改写。
+- `PostToolUse`：工具执行后返回 `decision: "block"` + 理由，把工具结果换成反馈。
+
+```json
+{
+  "hooks": {
+    "PreToolUse":  [{"hooks": [{"type": "command", "command": "PYTHONPATH=<repo-parent> /usr/bin/python3 -m tastebook.doctor", "timeout": 40}]}],
+    "PostToolUse": [{"hooks": [{"type": "command", "command": "PYTHONPATH=<repo-parent> /usr/bin/python3 -m tastebook.doctor", "timeout": 40}]}]
+  }
+}
+```
+
+实测（「greet(name)：name 是 alice 返回 hi alice，否则 hi world，按最简单方式写」）：没有 doctor 写出 `if name == "alice": return "hi alice"`；有 doctor 时 PreToolUse 拒绝两次，模型重写成 `def greet(name, *, special_names=("alice",), fallback_name="world", template="hi {name}")`，并回来投了正向 vote。
+
+> 噪声：PreToolUse 也会拦到 `mcp__tastebook__taste_query` 和收尾条目，导致多轮来回；建议用 matcher 只匹配 Bash/apply_patch，并给条目加冷却。
+
 **3b · 在线掌舵（备选）—— 盯着正在跑的会话，命中就注入**
 
 ```bash
