@@ -39,10 +39,11 @@ $book
 只回答一个条目 id：此刻哪一条品味适用；都不适用就回答 -。""")
 
 
-def learn(episodes: Iterable[Episode], book: Playbook, model: Model) -> Iterator[Event]:
+def learn(episodes: Iterable[Episode], book: Playbook, model: Model, distill_fn=None) -> Iterator[Event]:
     """Distill each episode into events; `book` stays current as events stream out."""
+    distill_fn = distill_fn or distill
     for ep in episodes:
-        for e in distill(ep, book, model):
+        for e in distill_fn(ep, book, model):
             book = apply(book, e)
             yield e
 

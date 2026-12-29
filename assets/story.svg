@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-label="what tastebook changes: the same question, with and without">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="80%"><stop offset="0%" stop-color="#111a33"/><stop offset="100%" stop-color="#070b16"/></radialGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#818cf8"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b8c"/></marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bg)"/><rect width="1280" height="760" fill="url(#grid)"/>
+
+  <text x="56" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700" fill="#f8fafc">the story: one question, two answers</text>
+  <text x="56" y="90" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#8ea0c0">same model · same prompt · the only difference is whether tastebook is in the loop</text>
+
+  <!-- pipeline strip -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#cbd5e1" text-anchor="middle">
+    <rect x="56" y="118" width="190" height="44" rx="12" fill="#0f162b" stroke="#24314f"/><text x="151" y="145">rollouts · skills · notes</text>
+    <line x1="246" y1="140" x2="286" y2="140" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="290" y="118" width="212" height="44" rx="12" fill="#111629" stroke="url(#violet)" stroke-width="1.5"/><text x="396" y="145" fill="#c4b5fd">freehand agent · 9.1s</text>
+    <line x1="502" y1="140" x2="542" y2="140" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="546" y="118" width="212" height="44" rx="12" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/><text x="652" y="145" fill="#99f6e4">playbook.md · 人可改</text>
+    <line x1="758" y1="140" x2="798" y2="140" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="802" y="118" width="240" height="44" rx="12" fill="#131426" stroke="#3a4a6b"/><text x="922" y="145" fill="#fde68a">Codex · taste_query / steer</text>
+  </g>
+
+  <!-- WITHOUT card -->
+  <g font-family="Inter, system-ui, -apple-system, 'PingFang SC', Arial, sans-serif">
+    <rect x="56" y="210" width="560" height="250" rx="18" fill="#151318" stroke="#3a2a2a" stroke-width="1.5"/>
+    <text x="84" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2" fill="#f87171">WITHOUT TASTEBOOK</text>
+    <text x="84" y="282" font-size="15" fill="#cbd5e1">Q: 腕部相机说没对准，第三视角说居中；左挪一小步后腕部画面</text>
+    <text x="84" y="304" font-size="15" fill="#cbd5e1">里目标反而更偏右。下一步怎么办？</text>
+    <text x="84" y="346" font-size="15" fill="#fca5a5">A: 别再用腕部画面决定方向；先停下复核腕部相机的手眼标定</text>
+    <text x="84" y="368" font-size="15" fill="#fca5a5">和外参（左右轴是否反了），再以第三视角确认居中后向相反</text>
+    <text x="84" y="390" font-size="15" fill="#fca5a5">方向做小幅试探性移动。</text>
+    <text x="84" y="432" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">—— 框定为"相机/标定有问题"，方向没变</text>
+  </g>
+
+  <!-- WITH card -->
+  <g font-family="Inter, system-ui, -apple-system, 'PingFang SC', Arial, sans-serif">
+    <rect x="664" y="210" width="560" height="250" rx="18" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/>
+    <text x="692" y="246" font-family="ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2" fill="#5eead4">WITH TASTEBOOK</text>
+    <text x="692" y="282" font-size="15" fill="#cbd5e1">Q: 同一句话（同一个模型、同一个问题）</text>
+    <rect x="692" y="300" width="420" height="30" rx="9" fill="#0f1f22" stroke="#1e3a3c"/>
+    <text x="704" y="320" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#99f6e4">taste_query → 0333c7ec（由 Freehand agent 蒸馏）</text>
+    <text x="692" y="368" font-size="15" fill="#99f6e4">A: 以与夹爪轴对齐的腕部俯视画面作为对中依据；确认横向</text>
+    <text x="692" y="390" font-size="15" fill="#99f6e4">已居中后，转向检查并调整下降高度或夹取姿态，不再按前视</text>
+    <text x="692" y="412" font-size="15" fill="#99f6e4">画面做横向补偿。</text>
+    <text x="692" y="446" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#4c5c7a">—— 框定为"以哪只眼睛为准"，并给出下一步的转向</text>
+  </g>
+
+  <!-- bottom stats -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12">
+    <rect x="56" y="500" width="360" height="70" rx="14" fill="#0f162b" stroke="#24314f"/>
+    <text x="76" y="530" fill="#e2e8f0">judge 判别 10/10</text>
+    <text x="76" y="552" fill="#64748b" font-size="11">4 正例改写全命中 · 6 负例全拒</text>
+    <rect x="436" y="500" width="360" height="70" rx="14" fill="#0f162b" stroke="#24314f"/>
+    <text x="456" y="530" fill="#e2e8f0">12 → 13 条品味</text>
+    <text x="456" y="552" fill="#64748b" font-size="11">Freehand agent 蒸馏 9.1s：vote 1 · add 1</text>
+    <rect x="816" y="500" width="408" height="70" rx="14" fill="#0f162b" stroke="#24314f"/>
+    <text x="836" y="530" fill="#e2e8f0">active steer 已实测</text>
+    <text x="836" y="552" fill="#64748b" font-size="11">supervise → codex queue → resume 后答案被带跑</text>
+  </g>
+
+  <text x="56" y="620" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#64748b">the only difference is whether the distilled taste is in the loop — everything else is held fixed</text>
+  <text x="56" y="700" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#4c5c7a">caveat: Codex does not always call taste_query on its own; active injection via supervise is the reliable path</text>
+</svg>

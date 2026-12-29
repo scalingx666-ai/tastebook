@@ -61,6 +61,28 @@ python3 -m tastebook supervise <thread-id> --dry-run   # 只看会注入什么�
 `supervise` 轮询该 thread 的 rollout，每新增 `every` 条信号请 judge 判断一次；
 命中就调 `codex queue --thread <id> --message <prefer>` 把一句话投进会话。
 
+
+## 效果故事（实测）
+
+![story](assets/story.svg)
+
+同一个模型、同一个问题，区别只在 tastebook 在不在回路里：
+
+- **没有 tastebook**：模型把"腕部/前视相机矛盾"框成相机标定问题，让你去查外参、按前视画面方向试探。
+- **有 tastebook**：命中 \`0333c7ec\`，回答改成以腕部俯视画面为对中依据，居中后转向检查下降高度/夹取姿态。
+
+三条实测证据：judge 判别 10/10（4 个改写正例全中、6 个负例全拒）；Freehand agent 蒸馏 9.1 秒（vote 1 · add 1，12 → 13 条）；\`supervise → codex queue\` 注入后 resume 确认模型收到并被带跑。
+
+> 注意：被动 MCP 查询并不可靠——Codex 不一定自己调 \`taste_query\`（同题 A/B 里两次 WITH 都没调）；主动注入 \`supervise\` 才是目前走得通的路径。
+
+## 蒸馏：Freehand Agent
+
+\`\`\`bash\
+python3 -m tastebook learn -n 1 --distiller agent   # 默认；--distiller llm 退回单次调用
+\`\`\`
+
+Freehand agent 在临时目录拿到 trace.txt + playbook.md，自己读、回原文核对证据、写 events.json。
+
 ## 四条设计法则
 
 1. **规则是数据，不是代码。** 触发情境（`when`）、偏好（`prefer`）、证据、淘汰全是 `Taste` 与 `Event` 的行；库里没有一条 `if`。

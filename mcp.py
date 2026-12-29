@@ -11,7 +11,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import loops, model
+from . import doc, loops, model
 from .core import Event, Journal, Signal
 
 JOURNAL = Path(os.environ.get("TASTEBOOK_JOURNAL", str(Path.home() / ".tastebook" / "journal.jsonl")))
@@ -42,12 +42,14 @@ TOOLS = [
 
 def call(name: str, args: dict) -> str:
     j = Journal(JOURNAL)
+    doc.sync(j)
     book = j.playbook()
     if name == "taste_playbook":
         rows = [f"{e.taste.id} {e.score:+d} {e.taste.when} -> {e.taste.prefer}" for e in book.entries.values() if e.alive]
         return "\n".join(rows) or "(empty)"
     if name == "taste_vote":
         j.append(Event("vote", id=args["id"], delta=int(args["delta"])))
+        doc.sync(j)
         return "ok"
     if name == "taste_query":
         hit = loops.decide([Signal("state", str(args.get("state", "")))], book, model.chat())
