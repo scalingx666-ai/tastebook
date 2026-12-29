@@ -8,7 +8,6 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-6e7bd9.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-58a6ff.svg)
-![dependencies](https://img.shields.io/badge/dependencies-none-3fb950.svg)
 
 </div>
 
