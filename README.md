@@ -51,7 +51,23 @@ python3 -m tastebook learn -n 3      # 读 ~/.codex/sessions 里最近 3 个 rol
 python3 -m tastebook show            # 看学出来的条目
 ```
 
-**3 · 在线掌舵 —— 盯着正在跑的会话，命中就注入**
+**3 · 自动 steer（推荐）—— UserPromptSubmit 钩子**
+
+`~/.codex/hooks.json`：
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "PYTHONPATH=<repo-parent> /usr/bin/python3 -m tastebook.hook", "timeout": 30}]}
+    ]
+  }
+}
+```
+
+Codex 每次收到用户 prompt、送给模型前就跑钩子：把 prompt 交给 judge，命中就把该品味作为 `additionalContext` 注入这一轮。交互式 TUI 里先在 `/hooks` 信任一次；非交互 `codex exec` 配 `--dangerously-bypass-hook-trust`。
+
+**3b · 在线掌舵（备选）—— 盯着正在跑的会话，命中就注入**
 
 ```bash
 python3 -m tastebook supervise <thread-id> --every 8 --interval 2
@@ -71,16 +87,16 @@ python3 -m tastebook supervise <thread-id> --dry-run   # 只看会注入什么�
 **Case 1 · 消融增益归因（数据过滤混杂）** — “去掉数据过滤掉 8 点，方法只涨 2 点，我打算把主要增益归功于方法创新，审稿人会怎么看？”
 
 - 没有 tastebook：提醒 overclaiming，建议改口“数据过滤是主要增益来源”，补消融与控制变量对比。
-- 有 tastebook（注入 7f5b2251）：给出 **2×2 因子设计**——A 无/无、B 有/无、C 无/有、D 有/有；过滤增益 B−A、过滤后方法增益 D−B、交互 (D−B)−(C−A)；同测试集/同评估协议、多种子均值±std、单列消融表。
+- 有 tastebook（UserPromptSubmit hook 自动命中 7f5b2251）：给出 **2×2 因子设计**——A 无/无、B 有/无、C 无/有、D 有/有；过滤增益 B−A、过滤后方法增益 D−B、交互 (D−B)−(C−A)；同测试集/同评估协议、多种子均值±std、单列消融表。
 
 **Case 2 · 主表只报 best-of-3 种子** — “baseline 跑三个种子取最好、自己的方法只跑一次，审稿人会怎么打？”
 
 - 没有 tastebook：指出不公平比较，要求统一种子数与报告规则。
-- 有 tastebook（注入 01f3a8ea）：给到逐种子结果 + 均值±标准差（置信区间）、预先固定主指标与聚合规则、相同调参预算与评测协议、最佳结果仅放补充材料作敏感性分析。
+- 有 tastebook（UserPromptSubmit hook 自动命中 01f3a8ea）：给到逐种子结果 + 均值±标准差（置信区间）、预先固定主指标与聚合规则、相同调参预算与评测协议、最佳结果仅放补充材料作敏感性分析。
 
-实测证据：judge 判别 10/10；Freehand agent 蒸馏 9.1s（vote 1 · add 1）；两个 Case 的 WITH 回答均由 supervise → codex queue 主动注入后 resume 产生。
+实测证据：judge 判别 10/10；Freehand agent 蒸馏 9.1s（vote 1 · add 1）；两个 Case 的 WITH 回答均由 UserPromptSubmit 钩子自动注入产生（prompt 里完全没提 tastebook）。
 
-> 注意：被动 MCP 查询并不可靠——Codex 不一定自己调 taste_query（同题 A/B 里 WITH 组没调）；主动注入 supervise 才是目前走得通的路径。
+> 注意：被动 MCP 查询并不可靠——Codex 不一定自己调 taste_query（同题 A/B 里 WITH 组没调）；钩子（UserPromptSubmit → additionalContext）才是目前可靠的通路，因为它不依赖模型是否记得调用。
 
 ## 蒸馏：Freehand Agent
 

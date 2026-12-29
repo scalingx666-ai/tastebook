@@ -18,7 +18,7 @@
     <line x1="506" y1="126" x2="542" y2="126" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
     <rect x="546" y="106" width="210" height="40" rx="11" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/><text x="651" y="131" fill="#99f6e4">playbook.md · 人可改</text>
     <line x1="756" y1="126" x2="792" y2="126" stroke="#5b6b8c" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <rect x="796" y="106" width="330" height="40" rx="11" fill="#131426" stroke="#3a4a6b"/><text x="961" y="131" fill="#fde68a">supervise → codex queue → Codex</text>
+    <rect x="796" y="106" width="330" height="40" rx="11" fill="#131426" stroke="#3a4a6b"/><text x="961" y="131" fill="#fde68a">UserPromptSubmit hook → Codex</text>
   </g>
 
   <text x="56" y="192" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#e2e8f0" font-weight="700">CASE 1 · 消融增益归因（数据过滤混杂）</text>
@@ -33,7 +33,7 @@
     <text x="80" y="380" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#64748b">— 方向对，但停在了“改措辞 + 补对比”</text>
 
     <rect x="664" y="228" width="560" height="228" rx="16" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/>
-    <text x="688" y="260" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#5eead4">WITH · 注入 7f5b2251</text>
+    <text x="688" y="260" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#5eead4">WITH · hook 命中 7f5b2251</text>
     <text x="688" y="292" font-size="14" fill="#99f6e4">应补成 2×2 因子设计：A 无/无 · B 有/无 · C 无/有 · D 有/有</text>
     <text x="688" y="320" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#cbd5e1">过滤增益 = B−A      过滤后方法增益 = D−B</text>
     <text x="688" y="344" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#cbd5e1">方法主效应 = [(C−A)+(D−B)]/2    交互 = (D−B)−(C−A)</text>
@@ -52,12 +52,12 @@
     <text x="80" y="646" font-size="14" fill="#cbd5e1">给均值±标准差，或统一单种子 / 统一次数。</text>
 
     <rect x="664" y="538" width="560" height="196" rx="16" fill="#0d1a1c" stroke="url(#cyan)" stroke-width="1.5"/>
-    <text x="688" y="570" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#5eead4">WITH · 注入 01f3a8ea</text>
+    <text x="688" y="570" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="2" fill="#5eead4">WITH · hook 命中 01f3a8ea</text>
     <text x="688" y="602" font-size="14" fill="#99f6e4">逐种子结果 + 均值±标准差（置信区间）；预先固定主指标与聚合规则；</text>
     <text x="688" y="624" font-size="14" fill="#99f6e4">各方法调参预算与评测协议一致；不以最佳种子作主结果；最佳结果</text>
     <text x="688" y="646" font-size="14" fill="#99f6e4">仅放补充材料作敏感性分析，并说明选择规则。</text>
   </g>
 
-  <text x="56" y="790" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#64748b">evidence: judge 10/10 · freehand agent distill 9.1s (vote 1 · add 1) · both WITH answers came from supervise → codex queue → resume</text>
-  <text x="56" y="822" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#4c5c7a">caveat: Codex does not reliably call taste_query on its own; active injection (supervise) is the working path today</text>
+  <text x="56" y="790" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#64748b">evidence: judge 10/10 · freehand agent distill 9.1s (vote 1 · add 1) · both WITH answers: UserPromptSubmit hook → additionalContext, with no mention of tastebook in the prompt</text>
+  <text x="56" y="822" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#4c5c7a">hooks fire whether or not the model remembers: that is why the hook path is the one to keep</text>
 </svg>
