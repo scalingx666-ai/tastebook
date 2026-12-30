@@ -1,5 +1,11 @@
 [[hooks.UserPromptSubmit]]
 [[hooks.UserPromptSubmit.hooks]]
 type = "command"
-command = "python3 /tastebook/eval_hook.py"
-timeout = 60
+command = "python3 /tastebook/eval_loop.py"
+timeout = 120
+
+[[hooks.PostToolUse]]
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = "python3 /tastebook/eval_loop.py"
+timeout = 120

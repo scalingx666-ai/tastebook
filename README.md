@@ -117,6 +117,15 @@ python3 -m tastebook supervise <thread-id> --dry-run   # 只看会注入什么�
 
 > 注意：被动 MCP 查询并不可靠——Codex 不一定自己调 taste_query（同题 A/B 里 WITH 组没调）；钩子（UserPromptSubmit → additionalContext）才是目前可靠的通路，因为它不依赖模型是否记得调用。
 
+## 实时 learn + steer（容器内）
+
+`eval_loop.py` 同时挂在 `UserPromptSubmit` 和 `PostToolUse` 两个钩子上：
+
+- **UserPromptSubmit**：拿用户指令对 playbook 判一次，命中就把品味作为 `additionalContext` 注入这一轮。
+- **PostToolUse**：记录每次工具调用；每 6 条信号调一次 LLM，从最近几步**实时蒸馏**一条新品味写进 `/tmp/tb/learned.json`；然后对刚才这次调用再判一次，命中就立刻注入。
+
+实测（TB4 foodstuff-beta-activity）：实时学出 `L01`——"解析 .xls/.pdf 时先盘点现有工具、用 pip 装最小解析库，不要手工解析二进制"——并在 trajectory step 10 注入。但该题 baseline 与 WITH 同为 0.0（失败的三项数值完全一致），说明这条"工具层"教训没有改变数值计算结果。
+
 ## 蒸馏：Freehand Agent
 
 \`\`\`bash\
@@ -135,6 +144,7 @@ Freehand agent 在临时目录拿到 trace.txt + playbook.md，自己读、回�
 | hf-model-inference | 1.0 | — |
 | modernize-scientific-stack | 1.0 | — |
 | **mcmc-sampling-stan（hard）** | **0.0**（1800s AgentTimeout） | **1.0** |
+| TB4 `foodstuff-beta-activity`（Science/Chemistry，实时 learn 版） | **0.0**（13 项测试过 10） | **0.0**（失败项数值与 baseline 完全相同） |
 
 WITH 组挂载方式：`--ak config=eval_codex_config.toml`（`[[hooks.UserPromptSubmit]]` → `python3 /tastebook/eval_hook.py`）+ `--mounts` 挂 `/tastebook` + `--ae ARK_API_KEY` + `--ak dangerously_bypass_hook_trust=true`。
 
