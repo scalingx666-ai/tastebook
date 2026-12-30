@@ -1,0 +1,5 @@
+[[hooks.UserPromptSubmit]]
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "python3 /tastebook/eval_hook.py"
+timeout = 60

@@ -125,6 +125,23 @@ python3 -m tastebook learn -n 1 --distiller agent   # 默认；--distiller llm �
 
 Freehand agent 在临时目录拿到 trace.txt + playbook.md，自己读、回原文核对证据、写 events.json。
 
+## Benchmark 实测（初步，2026-12-30）
+
+基准：`NovitaAI/tb21-data-science`（Terminal-Bench 2.1 的 data-science 子集，26 题），harness：harbor 0.28.0（Docker），agent：codex，模型：deepseek-v4-1-flash-1214-261214（ark）。
+
+| 任务 | baseline | WITH tastebook |
+|---|---|---|
+| adaptive-rejection-sampler | 1.0 | — |
+| hf-model-inference | 1.0 | — |
+| modernize-scientific-stack | 1.0 | — |
+| **mcmc-sampling-stan（hard）** | **0.0**（1800s AgentTimeout） | **1.0** |
+
+WITH 组挂载方式：`--ak config=eval_codex_config.toml`（`[[hooks.UserPromptSubmit]]` → `python3 /tastebook/eval_hook.py`）+ `--mounts` 挂 `/tastebook` + `--ae ARK_API_KEY` + `--ak dangerously_bypass_hook_trust=true`。
+
+rollout 里能看到注入确实发生：`[tastebook] 相关品味 (c0de0001) 命中：…`，模型随后按它改了写法。
+
+> 局限：每题只有 1 次 trial；baseline 是 timeout 失败。要下统计结论还需要多次重复。
+
 ## 四条设计法则
 
 1. **规则是数据，不是代码。** 触发情境（`when`）、偏好（`prefer`）、证据、淘汰全是 `Taste` 与 `Event` 的行；库里没有一条 `if`。
